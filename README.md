@@ -13,6 +13,7 @@ mobile-first de paris personnalisés entre particuliers.
 | 4. Prompts de vibe coding | [docs/prompts.md](docs/prompts.md) |
 | Rapport PDF de remise | [docs/rapport_atelier1.pdf](docs/rapport_atelier1.pdf) |
 | **Atelier 2** : validation et tests offensifs | [docs/rapport_atelier2.pdf](docs/rapport_atelier2.pdf) (`python docs/build_report_atelier2.py`) |
+| **Atelier 3** : intégrité des environnements (supply chain, SBOM, CI E2E, secrets) | [docs/supply_chain.md](docs/supply_chain.md), [docs/rapport_atelier3.pdf](docs/rapport_atelier3.pdf) (`python docs/build_report_atelier3.py`), SBOM [reports/sbom/](reports/sbom/) |
 
 Les documents sont générés depuis une source unique (`docs/content.py`) : `python docs/build_report.py`.
 
@@ -61,7 +62,7 @@ bandit -r app -ll  # SAST
 pip-audit -r requirements.txt
 ```
 
-La CI GitHub Actions exécute tests, bandit, pip-audit et gitleaks à chaque push.
+La CI GitHub Actions exécute tests, bandit, pip-audit, gitleaks et les tests E2E (serveur réel, secrets éphémères) à chaque push.
 
 ### Atelier 2 : tests offensifs (serveur lancé, mêmes variables d'environnement)
 

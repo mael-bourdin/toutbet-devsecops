@@ -26,3 +26,39 @@ jobs:
       - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  e2e:
+    # Atelier 3 : abuse stories rejouées en HTTP contre un vrai serveur uvicorn multi-processus.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE_URL: http://127.0.0.1:8000
+      TOUTBET_DATABASE_URL: sqlite:///./toutbet-e2e.db
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - name: Serveur et tests E2E (abuse stories)
+        # Secrets éphémères : générés pour ce run, gardés dans ce seul shell (ni GITHUB_ENV, ni journal, ni disque).
+        run: |
+          export TOUTBET_JWT_SECRET=$(openssl rand -hex 32)
+          export TOUTBET_AUDIT_KEY=$(openssl rand -hex 32)
+          export TOUTBET_PSP_WEBHOOK_SECRET=$(openssl rand -hex 32)
+          uvicorn app.main:app --port 8000 --workers 4 --no-server-header > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS "$BASE_URL/health" && break
+            sleep 1
+          done
+          pytest tests/e2e -v --junitxml=e2e-junit.xml
+      - name: Journaux et résultats
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e2e-${{ github.sha }}
+          path: |
+            server.log
+            e2e-junit.xml
+          retention-days: 14
