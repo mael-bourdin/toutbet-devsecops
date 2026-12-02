@@ -1,0 +1,60 @@
+# Workflow d'approbation des déploiements (atelier 4). Aucun hébergement n'existe pour le prototype : les étapes
+# de déploiement sont simulées, mais les portes de contrôle sont réelles.
+# Réglages GitHub associés (Settings > Environments) :
+#   - staging    : déploiement depuis main uniquement ;
+#   - production : « Required reviewers » (tech lead OU responsable sécurité), « Prevent self-review »,
+#                  délai d'attente de 5 min, déploiement depuis main uniquement.
+name: Déploiement
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+jobs:
+  porte-qualite:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - name: Tests, SAST, audit des dépendances
+        run: |
+          pytest -q
+          bandit -r app -ll
+          pip-audit -r requirements.txt
+      - name: SBOM (CycloneDX) et empreinte de l'artefact
+        run: |
+          pip-audit -r requirements.txt -f cyclonedx-json -o sbom.cdx.json
+          git archive --format=tar.gz -o toutbet.tar.gz HEAD
+          sha256sum toutbet.tar.gz sbom.cdx.json | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: toutbet-${{ github.sha }}
+          path: |
+            toutbet.tar.gz
+            sbom.cdx.json
+            SHA256SUMS
+          retention-days: 90
+
+  staging:
+    needs: porte-qualite
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Déploiement en préproduction (simulé)
+        run: echo "Déploiement de ${GITHUB_SHA} en staging, puis tests E2E et DAST de fumée"
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production  # bloqué jusqu'à l'approbation d'un relecteur autorisé (autre que le déclencheur)
+    steps:
+      - name: Déploiement canari 5 % puis 100 % (simulé)
+        run: |
+          echo "Canari 5 % de ${GITHUB_SHA} ; surveillance des règles d'alerte Critique/Haute pendant 15 min"
+          echo "Aucune alerte : passage à 100 %. Sinon : retour arrière automatique vers la version précédente"

@@ -13,6 +13,7 @@ mobile-first de paris personnalisés entre particuliers.
 | 4. Prompts de vibe coding | [docs/prompts.md](docs/prompts.md) |
 | Rapport PDF de remise | [docs/rapport_atelier1.pdf](docs/rapport_atelier1.pdf) |
 | **Atelier 2** : validation et tests offensifs | [docs/rapport_atelier2.pdf](docs/rapport_atelier2.pdf) (`python docs/build_report_atelier2.py`) |
+| **Atelier 4** : résilience, identités et observabilité | [docs/rapport_atelier4.pdf](docs/rapport_atelier4.pdf) (`python docs/build_report_atelier4.py`) |
 
 Les documents sont générés depuis une source unique (`docs/content.py`) : `python docs/build_report.py`.
 
@@ -56,7 +57,7 @@ Swagger, ReDoc et `/openapi.json` sont désactivés par défaut ; `TOUTBET_EXPOS
 ## Tests
 
 ```bash
-pytest -q          # 24 tests : parcours nominaux + une vérification par abuse story
+pytest -q          # 41 tests : parcours nominaux, abuse stories, journaux/alertes, résilience
 bandit -r app -ll  # SAST
 pip-audit -r requirements.txt
 ```
@@ -75,3 +76,19 @@ semgrep scan --config p/default --config p/python --config p/owasp-top-ten --con
 ```
 
 Résultats bruts : `reports/` (Semgrep avant/après, DAST, IAST, Locust).
+
+### Atelier 4 : identités, supervision, chaos
+
+- Droits : [.github/CODEOWNERS](.github/CODEOWNERS), workflow d'approbation [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
+  (à compléter dans *Settings > Environments* : relecteurs obligatoires sur `production`, auto-approbation interdite).
+- Journaux JSON masqués (cartes, mots de passe, jetons) et événements de sécurité : `app/observability.py`.
+- Règles d'alerte et moteur de détection : `security/alerting/rules.py`, `security/alerting/detect.py`.
+- Règle Semgrep « aucune donnée sensible dans les journaux » : `security/semgrep/` (exécutée en CI).
+- Mode dégradé (disjoncteurs, interrupteur `TOUTBET_FEATURE_BET_CREATION=0`, `/health`) et injection de pannes
+  (`TOUTBET_CHAOS_ENABLED=1` + `TOUTBET_CHAOS_FILE`) : `app/resilience.py`.
+
+```bash
+python security/chaos/run_experiment.py all                         # 4 expériences (~6 min) -> reports/chaos/
+python security/alerting/detect.py reports/chaos/psp_latence/server.log
+semgrep --test security/semgrep
+```

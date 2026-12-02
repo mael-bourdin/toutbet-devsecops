@@ -24,6 +24,7 @@ class Settings:
     max_bookie_fee_bps: int = 1000  # commission bookie plafonnée à 10 %
     max_stake_cents: int = 50_000  # 500 € max par pari (limite anti-blanchiment / jeu responsable)
     webhook_tolerance_seconds: int = 300
+    psp_timeout_seconds: float = 3.0  # au-delà, l'appel au PSP est abandonné (pas de worker bloqué 10 s)
     login_rate_limit: int = 5  # tentatives / minute / IP+identifiant
     write_rate_limit: int = 30  # requêtes d'écriture / minute / utilisateur
     dispute_quorum_ratio: float = 0.5  # > 50 % des parieurs doivent confirmer

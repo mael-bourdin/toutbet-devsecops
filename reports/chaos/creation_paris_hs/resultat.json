@@ -1,0 +1,159 @@
+{
+ "experience": "creation_paris_hs",
+ "titre": "Le service de création de paris est hors service",
+ "faults": {
+  "bet_creation": {
+   "error_rate": 1.0
+  }
+ },
+ "phases": [
+  {
+   "nom": "stable",
+   "duree_s": 20
+  },
+  {
+   "nom": "injection",
+   "duree_s": 40
+  },
+  {
+   "nom": "retour",
+   "duree_s": 20
+  }
+ ],
+ "timeline": {
+  "aborted": null,
+  "events": [
+   {
+    "t": 20.0,
+    "what": "injection",
+    "faults": {
+     "bet_creation": {
+      "error_rate": 1.0
+     }
+    }
+   },
+   {
+    "t": 60.0,
+    "what": "fin de l'injection"
+   }
+  ]
+ },
+ "resume": {
+  "stable": {
+   "wallet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 5,
+    "p95_ms": 36
+   },
+   "read_bet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 4,
+    "p95_ms": 8
+   },
+   "wager": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 8,
+    "p95_ms": 20
+   },
+   "deposit": {
+    "n": 21,
+    "ok": 21,
+    "p50_ms": 3,
+    "p95_ms": 8
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 8,
+    "p95_ms": 42
+   }
+  },
+  "injection": {
+   "wallet": {
+    "n": 159,
+    "ok": 159,
+    "p50_ms": 6,
+    "p95_ms": 44
+   },
+   "read_bet": {
+    "n": 159,
+    "ok": 159,
+    "p50_ms": 4,
+    "p95_ms": 16
+   },
+   "wager": {
+    "n": 159,
+    "ok": 159,
+    "p50_ms": 8,
+    "p95_ms": 20
+   },
+   "deposit": {
+    "n": 27,
+    "ok": 27,
+    "p50_ms": 5,
+    "p95_ms": 21
+   },
+   "create_bet": {
+    "n": 16,
+    "degrade": 16,
+    "p50_ms": 11,
+    "p95_ms": 336
+   }
+  },
+  "retour": {
+   "wallet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 6,
+    "p95_ms": 40
+   },
+   "read_bet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 4,
+    "p95_ms": 12
+   },
+   "wager": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 8,
+    "p95_ms": 22
+   },
+   "deposit": {
+    "n": 12,
+    "ok": 12,
+    "p50_ms": 4,
+    "p95_ms": 5
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 13,
+    "p95_ms": 56
+   }
+  }
+ },
+ "invariants_ok": true,
+ "health_apres": {
+  "status": "ok",
+  "features": {
+   "bet_creation": "closed",
+   "payments": "closed"
+  }
+ },
+ "alertes": [
+  {
+   "ts": "2026-12-02T10:47:58.523+00:00",
+   "rule": "OPS-01",
+   "name": "Disjoncteur ouvert",
+   "severity": "Haute",
+   "group": "*",
+   "count": 1,
+   "request_id": "3ad66f70-7934-4d5c-83da-7dd0f3835b6b",
+   "response": "Mode dégradé actif : diagnostiquer la dépendance en panne"
+  }
+ ]
+}
