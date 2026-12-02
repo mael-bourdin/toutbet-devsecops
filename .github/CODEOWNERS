@@ -1,0 +1,17 @@
+# Revue obligatoire par un propriétaire de code (règle de protection de main « Require review from Code Owners »).
+# Toute l'équipe peut relire le code courant ; les zones sensibles exigent le tech lead / responsable sécurité.
+*                                   @mael-bourdin @AirKyzzZ @Simon-grd
+
+# Argent, authentification, audit : un défaut ici = perte financière ou usurpation
+/app/ledger.py                      @mael-bourdin
+/app/settlement.py                  @mael-bourdin
+/app/security.py                    @mael-bourdin
+/app/audit.py                       @mael-bourdin
+/app/routers/wallet.py              @mael-bourdin
+/app/observability.py               @mael-bourdin
+/app/resilience.py                  @mael-bourdin
+
+# Chaîne d'approvisionnement : pipeline, dépendances, règles d'alerte
+/.github/                           @mael-bourdin
+/requirements*.txt                  @mael-bourdin
+/security/alerting/                 @mael-bourdin

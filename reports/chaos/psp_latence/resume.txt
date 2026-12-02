@@ -1,0 +1,31 @@
+Expérience : psp_latence - L'API du PSP répond en 10 s
+Panne injectée : {"psp_api": {"latency_ms": 10000}}
+Arrêt d'urgence : NON
+
+[stable]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        82   82        0       0       0       0       5      25
+  read_bet      82   82        0       0       0       0       4       7
+  wager         82   82        0       0       0       0       7      11
+  deposit       22   22        0       0       0       0       4       7
+  create_bet     8    8        0       0       0       0       7      15
+
+[injection]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet       158  158        0       0       0       0       7     394
+  read_bet     158  158        0       0       0       0       4      68
+  wager        158  158        0       0       0       0       8     195
+  deposit       26    0       26       0       0       0    3008    3153
+  create_bet    16   16        0       0       0       0      10    1513
+
+[retour]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        79   79        0       0       0       0       6      35
+  read_bet      79   79        0       0       0       0       4      13
+  wager         79   79        0       0       0       0      10     124
+  deposit       12   12        0       0       0       0       8      77
+  create_bet     8    8        0       0       0       0      25      47
+
+Invariants financiers après l'expérience : OK
+/health après l'expérience : {"status": "ok", "features": {"bet_creation": "closed", "payments": "closed"}}
+Alertes déclenchées : APP-04 (Haute), OPS-01 (Haute), PAY-04 (Haute)

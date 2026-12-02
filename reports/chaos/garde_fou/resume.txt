@@ -1,0 +1,31 @@
+Expérience : garde_fou - Test du garde-fou : 30 % des requêtes SQL échouent
+Panne injectée : {"db": {"error_rate": 0.3}}
+Arrêt d'urgence : OUI à t=21.3 s - 8% des mises en échec sur 10 s (seuil 5%)
+
+[stable]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        81   81        0       0       0       0      16     110
+  read_bet      81   81        0       0       0       0       7      63
+  wager         81   81        0       0       0       0      16      63
+  deposit       21   21        0       0       0       0       8      39
+  create_bet     8    8        0       0       0       0      47      88
+
+[injection]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet       159  159        0       0       0       0       8      85
+  read_bet     159  156        0       0       3       0       4      40
+  wager        159  156        0       0       3       0      11      41
+  deposit       27   24        0       0       3       0       5      32
+  create_bet    16   15        1       0       0       0      24     166
+
+[retour]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        81   81        0       0       0       0       8      75
+  read_bet      81   81        0       0       0       0       4      26
+  wager         81   81        0       0       0       0       9      84
+  deposit       12   12        0       0       0       0       5      19
+  create_bet     8    8        0       0       0       0      12      55
+
+Invariants financiers après l'expérience : OK
+/health après l'expérience : {"status": "ok", "features": {"bet_creation": "closed", "payments": "closed"}}
+Alertes déclenchées : APP-02 (Moyenne)

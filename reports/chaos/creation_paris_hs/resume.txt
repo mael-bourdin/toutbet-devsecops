@@ -1,0 +1,31 @@
+Expérience : creation_paris_hs - Le service de création de paris est hors service
+Panne injectée : {"bet_creation": {"error_rate": 1.0}}
+Arrêt d'urgence : NON
+
+[stable]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        81   81        0       0       0       0       5      36
+  read_bet      81   81        0       0       0       0       4       8
+  wager         81   81        0       0       0       0       8      20
+  deposit       21   21        0       0       0       0       3       8
+  create_bet     8    8        0       0       0       0       8      42
+
+[injection]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet       159  159        0       0       0       0       6      44
+  read_bet     159  159        0       0       0       0       4      16
+  wager        159  159        0       0       0       0       8      20
+  deposit       27   27        0       0       0       0       5      21
+  create_bet    16    0       16       0       0       0      11     336
+
+[retour]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        81   81        0       0       0       0       6      40
+  read_bet      81   81        0       0       0       0       4      12
+  wager         81   81        0       0       0       0       8      22
+  deposit       12   12        0       0       0       0       4       5
+  create_bet     8    8        0       0       0       0      13      56
+
+Invariants financiers après l'expérience : OK
+/health après l'expérience : {"status": "ok", "features": {"bet_creation": "closed", "payments": "closed"}}
+Alertes déclenchées : OPS-01 (Haute)

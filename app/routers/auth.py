@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
@@ -6,6 +8,7 @@ from app.audit import audit
 from app.config import get_settings
 from app.db import get_db
 from app.models import User
+from app.observability import security_event
 from app.schemas import LoginIn, RegisterIn, TokenOut, UserOut
 from app.security import create_access_token, get_current_user, hash_password, limiter, verify_password
 
@@ -34,9 +37,11 @@ def login(body: LoginIn, request: Request, db: Session = Depends(get_db)):
     if not verify_password(user.password_hash if user else None, body.password):
         audit(db, None, "auth.failed", username=body.username, ip=request.client.host)
         db.commit()
+        security_event("auth.failed", username=body.username, ip=request.client.host, known_user=user is not None)
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Identifiants invalides")  # message générique
     audit(db, user.id, "auth.success", ip=request.client.host)
     db.commit()
+    security_event("auth.success", logging.INFO, username=body.username, user_id=user.id, ip=request.client.host)
     return TokenOut(access_token=create_access_token(user), expires_in=s.jwt_ttl_seconds)
 
 

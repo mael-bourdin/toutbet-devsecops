@@ -1,0 +1,31 @@
+Expérience : bdd_lente - La base de données ajoute 30 ms à chaque requête SQL
+Panne injectée : {"db": {"latency_ms": 30}}
+Arrêt d'urgence : OUI à t=25.7 s - latence p95 des mises 4874 ms (seuil 2000 ms)
+
+[stable]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        76   76        0       0       0       0       9     252
+  read_bet      76   76        0       0       0       0       4      53
+  wager         76   76        0       0       0       0       9     100
+  deposit       16   16        0       0       0       0       8      84
+  create_bet     8    8        0       0       0       0      18      42
+
+[injection]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet       160  160        0       0       0       0      29     417
+  read_bet     160  160        0       0       0       0      12     151
+  wager        158  157        0       0       1       0      27    1023
+  deposit       31   31        0       0       0       0      44    1302
+  create_bet    15   15        0       0       0       0      19    2864
+
+[retour]
+  opération      n   ok  dégradé  limité  erreur  métier  p50 ms  p95 ms
+  wallet        80   80        0       0       0       0      10      94
+  read_bet      80   80        0       0       0       0       5      26
+  wager         82   82        0       0       0       0      11     124
+  deposit       13   13        0       0       0       0       4      13
+  create_bet     7    7        0       0       0       0      13      89
+
+Invariants financiers après l'expérience : OK
+/health après l'expérience : {"status": "ok", "features": {"bet_creation": "closed", "payments": "closed"}}
+Alertes déclenchées : aucune

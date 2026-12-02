@@ -1,0 +1,167 @@
+{
+ "experience": "garde_fou",
+ "titre": "Test du garde-fou : 30 % des requêtes SQL échouent",
+ "faults": {
+  "db": {
+   "error_rate": 0.3
+  }
+ },
+ "phases": [
+  {
+   "nom": "stable",
+   "duree_s": 20
+  },
+  {
+   "nom": "injection",
+   "duree_s": 40
+  },
+  {
+   "nom": "retour",
+   "duree_s": 20
+  }
+ ],
+ "timeline": {
+  "aborted": {
+   "t": 21.3,
+   "reason": "8% des mises en échec sur 10 s (seuil 5%)"
+  },
+  "events": [
+   {
+    "t": 20.0,
+    "what": "injection",
+    "faults": {
+     "db": {
+      "error_rate": 0.3
+     }
+    }
+   },
+   {
+    "t": 21.3,
+    "reason": "8% des mises en échec sur 10 s (seuil 5%)",
+    "what": "ARRÊT D'URGENCE"
+   }
+  ]
+ },
+ "resume": {
+  "stable": {
+   "wallet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 16,
+    "p95_ms": 110
+   },
+   "read_bet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 7,
+    "p95_ms": 63
+   },
+   "wager": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 16,
+    "p95_ms": 63
+   },
+   "deposit": {
+    "n": 21,
+    "ok": 21,
+    "p50_ms": 8,
+    "p95_ms": 39
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 47,
+    "p95_ms": 88
+   }
+  },
+  "injection": {
+   "wallet": {
+    "n": 159,
+    "ok": 159,
+    "p50_ms": 8,
+    "p95_ms": 85
+   },
+   "read_bet": {
+    "n": 159,
+    "erreur": 3,
+    "ok": 156,
+    "p50_ms": 4,
+    "p95_ms": 40
+   },
+   "wager": {
+    "n": 159,
+    "erreur": 3,
+    "ok": 156,
+    "p50_ms": 11,
+    "p95_ms": 41
+   },
+   "deposit": {
+    "n": 27,
+    "erreur": 3,
+    "ok": 24,
+    "p50_ms": 5,
+    "p95_ms": 32
+   },
+   "create_bet": {
+    "n": 16,
+    "degrade": 1,
+    "ok": 15,
+    "p50_ms": 24,
+    "p95_ms": 166
+   }
+  },
+  "retour": {
+   "wallet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 8,
+    "p95_ms": 75
+   },
+   "read_bet": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 4,
+    "p95_ms": 26
+   },
+   "wager": {
+    "n": 81,
+    "ok": 81,
+    "p50_ms": 9,
+    "p95_ms": 84
+   },
+   "deposit": {
+    "n": 12,
+    "ok": 12,
+    "p50_ms": 5,
+    "p95_ms": 19
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 12,
+    "p95_ms": 55
+   }
+  }
+ },
+ "invariants_ok": true,
+ "health_apres": {
+  "status": "ok",
+  "features": {
+   "bet_creation": "closed",
+   "payments": "closed"
+  }
+ },
+ "alertes": [
+  {
+   "ts": "2026-12-02T10:52:09.312+00:00",
+   "rule": "APP-02",
+   "name": "Exception non gérée",
+   "severity": "Moyenne",
+   "group": "*",
+   "count": 1,
+   "request_id": "87e50eb0-1df5-4d3a-9cef-d11b766b8b00",
+   "response": "Ticket de correction, avec le request_id"
+  }
+ ]
+}
