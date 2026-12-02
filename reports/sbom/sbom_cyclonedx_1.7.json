@@ -1,0 +1,331 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:pypi/argon2-cffi@25.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "argon2-cffi",
+      "purl": "pkg:pypi/argon2-cffi@25.1.0",
+      "type": "library",
+      "version": "25.1.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/bandit?path=requirements-dev.txt",
+      "evidence": {
+        "identity": [
+          {
+            "confidence": 1.0,
+            "field": "name",
+            "methods": [
+              {
+                "confidence": 1.0,
+                "technique": "manifest-analysis",
+                "value": "requirements-dev.txt"
+              }
+            ]
+          },
+          {
+            "confidence": 0.0,
+            "field": "version",
+            "methods": [
+              {
+                "confidence": 0.0,
+                "technique": "manifest-analysis"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "line": 5,
+            "location": "requirements-dev.txt"
+          }
+        ]
+      },
+      "name": "bandit",
+      "properties": [
+        {
+          "name": "semgrep:version_resolution",
+          "value": "unresolved"
+        }
+      ],
+      "purl": "pkg:pypi/bandit",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/email-validator@2.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Unlicense"
+          }
+        }
+      ],
+      "name": "email-validator",
+      "purl": "pkg:pypi/email-validator@2.3.0",
+      "type": "library",
+      "version": "2.3.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/fastapi@0.142.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "fastapi",
+      "purl": "pkg:pypi/fastapi@0.142.2",
+      "type": "library",
+      "version": "0.142.2"
+    },
+    {
+      "bom-ref": "pkg:pypi/httpx@0.28.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "httpx",
+      "purl": "pkg:pypi/httpx@0.28.1",
+      "type": "library",
+      "version": "0.28.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/locust@2.47.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "locust",
+      "purl": "pkg:pypi/locust@2.47.0",
+      "type": "library",
+      "version": "2.47.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pip-audit?path=requirements-dev.txt",
+      "evidence": {
+        "identity": [
+          {
+            "confidence": 1.0,
+            "field": "name",
+            "methods": [
+              {
+                "confidence": 1.0,
+                "technique": "manifest-analysis",
+                "value": "requirements-dev.txt"
+              }
+            ]
+          },
+          {
+            "confidence": 0.0,
+            "field": "version",
+            "methods": [
+              {
+                "confidence": 0.0,
+                "technique": "manifest-analysis"
+              }
+            ]
+          }
+        ],
+        "occurrences": [
+          {
+            "line": 6,
+            "location": "requirements-dev.txt"
+          }
+        ]
+      },
+      "name": "pip-audit",
+      "properties": [
+        {
+          "name": "semgrep:version_resolution",
+          "value": "unresolved"
+        }
+      ],
+      "purl": "pkg:pypi/pip-audit",
+      "type": "library"
+    },
+    {
+      "bom-ref": "pkg:pypi/pydantic@2.13.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pydantic",
+      "purl": "pkg:pypi/pydantic@2.13.5",
+      "type": "library",
+      "version": "2.13.5"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyjwt@2.15.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pyjwt",
+      "purl": "pkg:pypi/pyjwt@2.15.1",
+      "type": "library",
+      "version": "2.15.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/pytest@9.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "pytest",
+      "purl": "pkg:pypi/pytest@9.1.1",
+      "type": "library",
+      "version": "9.1.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/reportlab@5.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "non-standard"
+          }
+        }
+      ],
+      "name": "reportlab",
+      "purl": "pkg:pypi/reportlab@5.0.1",
+      "type": "library",
+      "version": "5.0.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/schemathesis@4.34.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "schemathesis",
+      "purl": "pkg:pypi/schemathesis@4.34.1",
+      "type": "library",
+      "version": "4.34.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/sqlalchemy@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "name": "sqlalchemy",
+      "purl": "pkg:pypi/sqlalchemy@2.1.1",
+      "type": "library",
+      "version": "2.1.1"
+    },
+    {
+      "bom-ref": "pkg:pypi/uvicorn@0.54.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "name": "uvicorn",
+      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "type": "library",
+      "version": "0.54.0"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/argon2-cffi@25.1.0"
+    },
+    {
+      "ref": "pkg:pypi/bandit?path=requirements-dev.txt"
+    },
+    {
+      "ref": "pkg:pypi/email-validator@2.3.0"
+    },
+    {
+      "ref": "pkg:pypi/fastapi@0.142.2"
+    },
+    {
+      "ref": "pkg:pypi/httpx@0.28.1"
+    },
+    {
+      "ref": "pkg:pypi/locust@2.47.0"
+    },
+    {
+      "ref": "pkg:pypi/pip-audit?path=requirements-dev.txt"
+    },
+    {
+      "ref": "pkg:pypi/pydantic@2.13.5"
+    },
+    {
+      "ref": "pkg:pypi/pyjwt@2.15.1"
+    },
+    {
+      "ref": "pkg:pypi/pytest@9.1.1"
+    },
+    {
+      "ref": "pkg:pypi/reportlab@5.0.1"
+    },
+    {
+      "ref": "pkg:pypi/schemathesis@4.34.1"
+    },
+    {
+      "ref": "pkg:pypi/sqlalchemy@2.1.1"
+    },
+    {
+      "ref": "pkg:pypi/uvicorn@0.54.0"
+    },
+    {
+      "dependsOn": [
+        "pkg:pypi/bandit?path=requirements-dev.txt",
+        "pkg:pypi/pip-audit?path=requirements-dev.txt"
+      ],
+      "ref": "ref-7163009-local_scan/toutbet-devsecops-root-component"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "ref-7163009-local_scan/toutbet-devsecops-root-component",
+      "name": "local_scan/toutbet-devsecops",
+      "type": "application"
+    },
+    "supplier": {
+      "name": "greg-sala-personal-org"
+    },
+    "timestamp": "2026-12-02T11:29:24.153057+00:00",
+    "tools": [
+      {
+        "name": "semgrep",
+        "vendor": "Semgrep, Inc."
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:ee56de65-4c70-4ce3-b253-61be82f9693f",
+  "specVersion": "1.7",
+  "version": 1
+}
