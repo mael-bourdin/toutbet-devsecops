@@ -348,7 +348,10 @@ def build(path: Path) -> None:
               "Mise en œuvre dans le dépôt : " + code(".github/CODEOWNERS") + " (argent, authentification, audit, "
               "pipeline et dépendances réservés au tech lead) ; " + code("permissions: contents: read") + " sur tous "
               "les workflows (le compte de service n'a que ce dont chaque job a besoin) ; environnements GitHub "
-              + code("staging") + " / " + code("production") + " dans " + code(".github/workflows/deploy.yml") + ".",
+              + code("staging") + " / " + code("production") + " utilisés par " + code(".github/workflows/deploy.yml")
+              + " et configurés sur le dépôt : production soumise à l'approbation d'un relecteur parmi les 3 membres, "
+              "auto-approbation interdite, attente de 5 min, déploiement depuis main uniquement (staging : main "
+              "uniquement).",
               small)]
 
     s += [PageBreak(), Paragraph("1.4 Workflow d'approbation des déploiements", h2), workflow_diagram(),
@@ -615,8 +618,9 @@ python security/alerting/detect.py reports/chaos/psp_latence/server.log
 python docs/build_report_atelier4.py                             # ce rapport
 """), Spacer(1, 4), Paragraph("Limites", h2), Paragraph(
         "Le prototype n'est pas hébergé : le workflow de déploiement simule les étapes de mise en ligne (les "
-        "portes de contrôle, elles, sont réelles), et les protections d'environnement et de branche se règlent "
-        "dans les paramètres GitHub. Les disjoncteurs sont propres à chaque worker (un état partagé, par exemple "
+        "portes de contrôle, elles, sont réelles et les environnements sont protégés sur le dépôt). La protection "
+        "de la branche main (PR obligatoire, CI verte, push forcé interdit) se règle dans les paramètres GitHub ; "
+        "la revue obligatoire par un CODEOWNER suppose qu'un 2e membre relise chaque PR. Les disjoncteurs sont propres à chaque worker (un état partagé, par exemple "
         "dans Redis, serait nécessaire en production). Le moteur d'alerte est volontairement minimal : en "
         "production, les mêmes règles iraient dans le SIEM. Les sources externes (GitHub, IdP, bastion) "
         "n'existent pas pour un prototype : leurs règles sont spécifiées mais non testées.", body)]

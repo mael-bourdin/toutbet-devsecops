@@ -80,7 +80,8 @@ Résultats bruts : `reports/` (Semgrep avant/après, DAST, IAST, Locust).
 ### Atelier 4 : identités, supervision, chaos
 
 - Droits : [.github/CODEOWNERS](.github/CODEOWNERS), workflow d'approbation [.github/workflows/deploy.yml](.github/workflows/deploy.yml)
-  (à compléter dans *Settings > Environments* : relecteurs obligatoires sur `production`, auto-approbation interdite).
+  ; environnement `production` protégé (1 relecteur parmi les 3 membres, auto-approbation interdite, attente 5 min,
+  `main` uniquement).
 - Journaux JSON masqués (cartes, mots de passe, jetons) et événements de sécurité : `app/observability.py`.
 - Règles d'alerte et moteur de détection : `security/alerting/rules.py`, `security/alerting/detect.py`.
 - Règle Semgrep « aucune donnée sensible dans les journaux » : `security/semgrep/` (exécutée en CI).

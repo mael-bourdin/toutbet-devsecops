@@ -4,8 +4,8 @@ REPO_URL = "https://github.com/mael-bourdin/toutbet-devsecops"
 
 MEMBERS = [
     ("Maël Bourdin", "mael-bourdin"),
-    ("(à compléter)", "Airkyzzz"),
-    ("(à compléter)", "simon-grd"),
+    ("Maxime Mansiet", "AirKyzzZ"),
+    ("Simon Godard", "Simon-grd"),
 ]
 
 # (id, user story, [(id abuse story, abuse story)], mitigation, test)
