@@ -617,8 +617,9 @@ python security/chaos/run_experiment.py all                      # 4 expérience
 python security/alerting/detect.py reports/chaos/psp_latence/server.log
 python docs/build_report_atelier4.py                             # ce rapport
 """), Spacer(1, 4), Paragraph("Limites", h2), Paragraph(
-        "Le prototype n'est pas hébergé : le workflow de déploiement simule les étapes de mise en ligne (les "
-        "portes de contrôle, elles, sont réelles et les environnements sont protégés sur le dépôt). La protection "
+        "Le code, la CI, les environnements staging/production et les artefacts (SBOM, empreintes) sont hébergés "
+        "sur GitHub ; seule la commande finale de mise en ligne du workflow est simulée, faute de serveur cible "
+        "décrit dans le dépôt (les portes de contrôle, elles, sont réelles). La protection "
         "de la branche main (PR obligatoire, CI verte, push forcé interdit) se règle dans les paramètres GitHub ; "
         "la revue obligatoire par un CODEOWNER suppose qu'un 2e membre relise chaque PR. Les disjoncteurs sont propres à chaque worker (un état partagé, par exemple "
         "dans Redis, serait nécessaire en production). Le moteur d'alerte est volontairement minimal : en "
