@@ -17,6 +17,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.models import Role, User
+from app.observability import security_event
 
 _ph = PasswordHasher()  # Argon2id, paramètres OWASP par défaut
 _DUMMY_HASH = _ph.hash("dummy-password-for-timing")
@@ -50,7 +51,7 @@ def create_access_token(user: User) -> str:
 
 
 def get_current_user(
-    creds: HTTPAuthorizationCredentials | None = Depends(_bearer), db: Session = Depends(get_db)
+    request: Request, creds: HTTPAuthorizationCredentials | None = Depends(_bearer), db: Session = Depends(get_db)
 ) -> User:
     unauthorized = HTTPException(status.HTTP_401_UNAUTHORIZED, "Authentification requise",
                                  headers={"WWW-Authenticate": "Bearer"})
@@ -61,16 +62,20 @@ def get_current_user(
         claims = jwt.decode(creds.credentials, s.jwt_secret, algorithms=["HS256"],  # algo figé : pas de "none"
                             audience=s.jwt_audience, issuer=s.jwt_issuer,
                             options={"require": ["exp", "sub", "iss", "aud"]})
-    except jwt.PyJWTError:
+    except jwt.PyJWTError as exc:
+        security_event("auth.token_invalid", ip=request.client.host, reason=type(exc).__name__)
         raise unauthorized
     user = db.get(User, claims["sub"])
     if user is None:
+        security_event("auth.token_unknown_user", ip=request.client.host, user_id=claims["sub"])
         raise unauthorized
+    request.state.user_id = user.id  # corrélation : repris dans le journal d'accès
     return user
 
 
-def require_admin(user: User = Depends(get_current_user)) -> User:
+def require_admin(request: Request, user: User = Depends(get_current_user)) -> User:
     if user.role != Role.ADMIN:
+        security_event("authz.admin_denied", user_id=user.id, ip=request.client.host, path=request.url.path)
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Réservé aux modérateurs")
     return user
 
@@ -84,18 +89,23 @@ def sign(payload: dict) -> str:
 def verify_psp_signature(raw_body: bytes, header: str | None) -> None:
     """En-tête 't=<timestamp>,v1=<hmac>' (modèle Stripe). Refuse signature absente, fausse ou expirée."""
     s = get_settings()
+
+    def reject(reason: str):
+        security_event("psp.signature_invalid", reason=reason)  # le vrai PSP signe toujours : tentative de fraude
+        return HTTPException(status.HTTP_400_BAD_REQUEST, f"Signature {reason}")
+
     if not header:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Signature manquante")
+        raise reject("manquante")
     try:
         parts = dict(item.split("=", 1) for item in header.split(","))
         ts, sig = int(parts["t"]), parts["v1"]
     except (ValueError, KeyError):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Signature mal formée")
+        raise reject("mal formée")
     if abs(time.time() - ts) > s.webhook_tolerance_seconds:
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Signature expirée")
+        raise reject("expirée")
     expected = hmac.new(s.psp_webhook_secret.encode(), f"{ts}.".encode() + raw_body, hashlib.sha256).hexdigest()
     if not hmac.compare_digest(expected, sig):
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Signature invalide")
+        raise reject("invalide")
 
 
 class RateLimiter:
@@ -112,6 +122,8 @@ class RateLimiter:
             while hits and now - hits[0] > window:
                 hits.popleft()
             if len(hits) >= limit:
+                scope, _, subject = key.partition(":")
+                security_event("ratelimit.exceeded", scope=scope, subject=subject)
                 raise HTTPException(status.HTTP_429_TOO_MANY_REQUESTS, "Trop de requêtes",
                                     headers={"Retry-After": str(int(window))})
             hits.append(now)

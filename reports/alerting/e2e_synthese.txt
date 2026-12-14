@@ -1,0 +1,3 @@
+20 passed in 8.58s
+729 lignes de journal ; lignes avec carte ou mot de passe en clair : 0
+Alertes : {'AUTH-01': 1, 'PAY-02': 1, 'PAY-03': 1, 'APP-03': 1}

@@ -1,0 +1,1 @@
+{"ts": "2026-12-02T10:47:58.523+00:00", "rule": "OPS-01", "name": "Disjoncteur ouvert", "severity": "Haute", "group": "*", "count": 1, "request_id": "3ad66f70-7934-4d5c-83da-7dd0f3835b6b", "response": "Mode dégradé actif : diagnostiquer la dépendance en panne"}

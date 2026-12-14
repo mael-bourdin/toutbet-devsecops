@@ -1,0 +1,153 @@
+{
+ "experience": "bdd_lente",
+ "titre": "La base de données ajoute 30 ms à chaque requête SQL",
+ "faults": {
+  "db": {
+   "latency_ms": 30
+  }
+ },
+ "phases": [
+  {
+   "nom": "stable",
+   "duree_s": 20
+  },
+  {
+   "nom": "injection",
+   "duree_s": 40
+  },
+  {
+   "nom": "retour",
+   "duree_s": 20
+  }
+ ],
+ "timeline": {
+  "aborted": {
+   "t": 25.7,
+   "reason": "latence p95 des mises 4874 ms (seuil 2000 ms)"
+  },
+  "events": [
+   {
+    "t": 20.1,
+    "what": "injection",
+    "faults": {
+     "db": {
+      "latency_ms": 30
+     }
+    }
+   },
+   {
+    "t": 25.7,
+    "reason": "latence p95 des mises 4874 ms (seuil 2000 ms)",
+    "what": "ARRÊT D'URGENCE"
+   }
+  ]
+ },
+ "resume": {
+  "stable": {
+   "wallet": {
+    "n": 76,
+    "ok": 76,
+    "p50_ms": 9,
+    "p95_ms": 252
+   },
+   "read_bet": {
+    "n": 76,
+    "ok": 76,
+    "p50_ms": 4,
+    "p95_ms": 53
+   },
+   "wager": {
+    "n": 76,
+    "ok": 76,
+    "p50_ms": 9,
+    "p95_ms": 100
+   },
+   "deposit": {
+    "n": 16,
+    "ok": 16,
+    "p50_ms": 8,
+    "p95_ms": 84
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 18,
+    "p95_ms": 42
+   }
+  },
+  "injection": {
+   "wallet": {
+    "n": 160,
+    "ok": 160,
+    "p50_ms": 29,
+    "p95_ms": 417
+   },
+   "read_bet": {
+    "n": 160,
+    "ok": 160,
+    "p50_ms": 12,
+    "p95_ms": 151
+   },
+   "wager": {
+    "n": 158,
+    "ok": 157,
+    "erreur": 1,
+    "p50_ms": 27,
+    "p95_ms": 1023
+   },
+   "deposit": {
+    "n": 31,
+    "ok": 31,
+    "p50_ms": 44,
+    "p95_ms": 1302
+   },
+   "create_bet": {
+    "n": 15,
+    "ok": 15,
+    "p50_ms": 19,
+    "p95_ms": 2864
+   }
+  },
+  "retour": {
+   "wallet": {
+    "n": 80,
+    "ok": 80,
+    "p50_ms": 10,
+    "p95_ms": 94
+   },
+   "read_bet": {
+    "n": 80,
+    "ok": 80,
+    "p50_ms": 5,
+    "p95_ms": 26
+   },
+   "wager": {
+    "n": 82,
+    "ok": 82,
+    "p50_ms": 11,
+    "p95_ms": 124
+   },
+   "deposit": {
+    "n": 13,
+    "ok": 13,
+    "p50_ms": 4,
+    "p95_ms": 13
+   },
+   "create_bet": {
+    "n": 7,
+    "ok": 7,
+    "p50_ms": 13,
+    "p95_ms": 89
+   }
+  }
+ },
+ "invariants_ok": true,
+ "health_apres": {
+  "status": "ok",
+  "features": {
+   "bet_creation": "closed",
+   "payments": "closed"
+  }
+ },
+ "alertes": []
+}

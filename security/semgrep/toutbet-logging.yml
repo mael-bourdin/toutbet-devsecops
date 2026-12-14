@@ -1,0 +1,29 @@
+# Règle maison (atelier 4) : une donnée sensible ne doit jamais être passée à un appel de journalisation.
+# semgrep scan --config security/semgrep/toutbet-logging.yml app
+rules:
+  - id: toutbet-log-donnee-sensible
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Donnée sensible ($X) passée à la journalisation : mot de passe, carte, jeton ou corps de requête brut
+      (RGPD / PCI-DSS). Journaliser des champs explicites et non sensibles via security_event().
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: $LOG.$M(..., $X, ...)
+                  - pattern: $LOG.$M(..., $K=$X, ...)
+              - metavariable-regex:
+                  metavariable: $M
+                  regex: ^(debug|info|warning|warn|error|exception|critical|log)$
+          - pattern: security_event(..., $K=$X, ...)
+          - pattern: print(..., $X, ...)
+      - metavariable-pattern:
+          metavariable: $X
+          pattern-either:
+            - pattern-regex: (?i)(password|passwd|mot_de_passe|card|\bpan\b|cvv|cvc|secret|token|authorization|credentials)
+            - pattern: $R.body
+            - pattern: $R.body()
+            - pattern: await $R.body()
+            - pattern: $R.headers
+            - pattern: $R.json()

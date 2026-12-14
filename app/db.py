@@ -31,6 +31,11 @@ def init_engine(url: str | None = None):
         def _fk_on(dbapi_conn, _):
             dbapi_conn.execute("PRAGMA foreign_keys=ON")
 
+    @event.listens_for(_engine, "before_cursor_execute")
+    def _chaos_db(*_):  # chaos engineering : latence / erreurs SQL injectées (inactif par défaut)
+        from app.resilience import chaos
+        chaos.inject("db")
+
     SessionLocal.configure(bind=_engine)
     from app import models  # noqa: F401  (enregistre les tables)
 

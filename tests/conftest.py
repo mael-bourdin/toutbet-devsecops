@@ -17,6 +17,7 @@ from fastapi.testclient import TestClient
 from app.db import Base, SessionLocal, init_engine
 from app.main import create_app
 from app.models import Bet, Role, User
+from app.resilience import bet_creation_breaker, psp_breaker
 from app.security import limiter
 
 
@@ -24,6 +25,8 @@ from app.security import limiter
 def client():
     engine = init_engine("sqlite://")
     limiter.reset()
+    bet_creation_breaker.reset()
+    psp_breaker.reset()
     with TestClient(create_app(with_lifespan=False)) as c:
         yield c
     Base.metadata.drop_all(engine)

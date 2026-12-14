@@ -1,0 +1,179 @@
+{
+ "experience": "psp_latence",
+ "titre": "L'API du PSP répond en 10 s",
+ "faults": {
+  "psp_api": {
+   "latency_ms": 10000
+  }
+ },
+ "phases": [
+  {
+   "nom": "stable",
+   "duree_s": 20
+  },
+  {
+   "nom": "injection",
+   "duree_s": 40
+  },
+  {
+   "nom": "retour",
+   "duree_s": 20
+  }
+ ],
+ "timeline": {
+  "aborted": null,
+  "events": [
+   {
+    "t": 20.0,
+    "what": "injection",
+    "faults": {
+     "psp_api": {
+      "latency_ms": 10000
+     }
+    }
+   },
+   {
+    "t": 60.0,
+    "what": "fin de l'injection"
+   }
+  ]
+ },
+ "resume": {
+  "stable": {
+   "wallet": {
+    "n": 82,
+    "ok": 82,
+    "p50_ms": 5,
+    "p95_ms": 25
+   },
+   "read_bet": {
+    "n": 82,
+    "ok": 82,
+    "p50_ms": 4,
+    "p95_ms": 7
+   },
+   "wager": {
+    "n": 82,
+    "ok": 82,
+    "p50_ms": 7,
+    "p95_ms": 11
+   },
+   "deposit": {
+    "n": 22,
+    "ok": 22,
+    "p50_ms": 4,
+    "p95_ms": 7
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 7,
+    "p95_ms": 15
+   }
+  },
+  "injection": {
+   "wallet": {
+    "n": 158,
+    "ok": 158,
+    "p50_ms": 7,
+    "p95_ms": 394
+   },
+   "read_bet": {
+    "n": 158,
+    "ok": 158,
+    "p50_ms": 4,
+    "p95_ms": 68
+   },
+   "wager": {
+    "n": 158,
+    "ok": 158,
+    "p50_ms": 8,
+    "p95_ms": 195
+   },
+   "deposit": {
+    "n": 26,
+    "degrade": 26,
+    "p50_ms": 3008,
+    "p95_ms": 3153
+   },
+   "create_bet": {
+    "n": 16,
+    "ok": 16,
+    "p50_ms": 10,
+    "p95_ms": 1513
+   }
+  },
+  "retour": {
+   "wallet": {
+    "n": 79,
+    "ok": 79,
+    "p50_ms": 6,
+    "p95_ms": 35
+   },
+   "read_bet": {
+    "n": 79,
+    "ok": 79,
+    "p50_ms": 4,
+    "p95_ms": 13
+   },
+   "wager": {
+    "n": 79,
+    "ok": 79,
+    "p50_ms": 10,
+    "p95_ms": 124
+   },
+   "deposit": {
+    "n": 12,
+    "ok": 12,
+    "p50_ms": 8,
+    "p95_ms": 77
+   },
+   "create_bet": {
+    "n": 8,
+    "ok": 8,
+    "p50_ms": 25,
+    "p95_ms": 47
+   }
+  }
+ },
+ "invariants_ok": true,
+ "health_apres": {
+  "status": "ok",
+  "features": {
+   "bet_creation": "closed",
+   "payments": "closed"
+  }
+ },
+ "alertes": [
+  {
+   "ts": "2026-12-02T10:54:22.991+00:00",
+   "rule": "OPS-01",
+   "name": "Disjoncteur ouvert",
+   "severity": "Haute",
+   "group": "*",
+   "count": 1,
+   "request_id": "487524c1-43de-45eb-b43a-f349f1cd92a2",
+   "response": "Mode dégradé actif : diagnostiquer la dépendance en panne"
+  },
+  {
+   "ts": "2026-12-02T10:54:23.172+00:00",
+   "rule": "PAY-04",
+   "name": "PSP indisponible",
+   "severity": "Haute",
+   "group": "*",
+   "count": 5,
+   "request_id": "cd5a42cb-263d-478a-b446-c17cc3ac77e4",
+   "response": "Bandeau « dépôts indisponibles » (disjoncteur) ; ouvrir un incident chez le PSP"
+  },
+  {
+   "ts": "2026-12-02T10:54:24.797+00:00",
+   "rule": "APP-04",
+   "name": "Ralentissement de l'API",
+   "severity": "Haute",
+   "group": "*",
+   "count": 10,
+   "request_id": "080eba14-b1f3-4531-a8f9-673a869b1816",
+   "response": "Vérifier la base (verrous, requêtes lentes) et le PSP ; préparer le mode dégradé"
+  }
+ ]
+}

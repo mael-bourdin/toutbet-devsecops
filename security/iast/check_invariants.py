@@ -16,8 +16,10 @@ from sqlalchemy import func, select  # noqa: E402
 from app.audit import verify_chain  # noqa: E402
 from app.db import SessionLocal, init_engine  # noqa: E402
 from app.models import Bet, BetStatus, LedgerEntry, Wager  # noqa: E402
+from app.observability import configure_logging, security_event  # noqa: E402
 
 init_engine(os.environ["TOUTBET_DATABASE_URL"])
+configure_logging(sys.stderr)  # événement JSON invariant.violated -> règle d'alerte FIN-04
 db = SessionLocal()
 ok = True
 
@@ -25,6 +27,8 @@ ok = True
 def check(label: str, cond: bool, detail: str = "") -> None:
     global ok
     ok &= cond
+    if not cond:
+        security_event("invariant.violated", check=label, detail=detail)
     print(f"[{'OK ' if cond else 'KO '}] {label}{' : ' + detail if detail else ''}")
 
 

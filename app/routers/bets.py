@@ -1,9 +1,10 @@
 import json
+import logging
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
 from sqlalchemy import exists, select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import IntegrityError, OperationalError
 from sqlalchemy.orm import Session
 
 from app import ledger
@@ -11,6 +12,8 @@ from app.audit import audit
 from app.config import get_settings
 from app.db import get_db
 from app.models import Bet, BetStatus, IdempotencyKey, Invitation, ResultVote, User, Wager
+from app.observability import security_event
+from app.resilience import ChaosFault, bet_creation_breaker, chaos, feature_enabled
 from app.schemas import BetCreateIn, BetOut, InviteIn, ProposeResultIn, ResolveIn, VoteIn, WagerIn, WagerOut
 from app.security import get_current_user, rate_limit_writes, require_admin, sign
 from app.settlement import evaluate_votes, refund, settle
@@ -35,6 +38,7 @@ def _load_bet_for(db: Session, bet_id: str, user: User) -> Bet:
     bet = db.get(Bet, bet_id)
     if bet is None or not (bet.bookie_id == user.id or user.role.value == "admin"
                            or _is_invited(db, bet_id, user.id)):
+        security_event("bet.access_denied", user_id=user.id, bet_id=bet_id[:36], exists=bet is not None)
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Pari introuvable")
     return bet
 
@@ -44,11 +48,34 @@ def _refresh_status(bet: Bet) -> None:
         bet.status = BetStatus.CLOSED
 
 
+def _creation_unavailable(retry_after: int) -> HTTPException:
+    # Mode dégradé : seule la création est refusée ; consulter, miser, voter et retirer restent possibles.
+    return HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE,
+                         "Création de paris momentanément indisponible : vos paris en cours ne sont pas affectés",
+                         headers={"Retry-After": str(retry_after)})
+
+
 @router.post("", response_model=BetOut, status_code=201)
 def create_bet(body: BetCreateIn, user: User = Depends(rate_limit_writes), db: Session = Depends(get_db)):
     closes_at = _aware(body.closes_at)
     if not (_now() + timedelta(minutes=5) <= closes_at <= _now() + timedelta(days=90)):
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Date de clôture invalide")
+    if not feature_enabled("bet_creation"):  # interrupteur manuel (incident, maintenance)
+        raise _creation_unavailable(300)
+    if not bet_creation_breaker.allow():  # disjoncteur ouvert : échec immédiat, pas de file d'attente
+        raise _creation_unavailable(bet_creation_breaker.retry_after())
+    try:
+        chaos.inject("bet_creation")
+        bet = _insert_bet(db, body, user, closes_at)
+    except (ChaosFault, OperationalError):
+        db.rollback()
+        bet_creation_breaker.failure()
+        raise _creation_unavailable(bet_creation_breaker.retry_after() or 5)
+    bet_creation_breaker.success()
+    return bet
+
+
+def _insert_bet(db: Session, body: BetCreateIn, user: User, closes_at: datetime) -> Bet:
     bet = Bet(bookie_id=user.id, title=body.title, description=body.description,
               min_stake_cents=body.min_stake_cents, bookie_fee_bps=body.bookie_fee_bps,
               platform_fee_bps=get_settings().platform_fee_bps, closes_at=closes_at)
@@ -169,6 +196,8 @@ def resolve_dispute(bet_id: str, body: ResolveIn, admin: User = Depends(require_
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Pari introuvable")
     if bet.status != BetStatus.DISPUTED:
         raise HTTPException(status.HTTP_409_CONFLICT, "Pari non litigieux")
+    security_event("admin.dispute_resolved", logging.INFO, admin_id=admin.id, bet_id=bet.id,
+                   outcome=body.outcome.value if body.outcome else "refund")
     if body.outcome is None:
         refund(db, bet, admin.id)
     else:
